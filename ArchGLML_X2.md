@@ -940,36 +940,40 @@ the backend isolation principle.
 ## 21 · Milestones
 
 ```mermaid
-gantt
-    title ArchGLML X2 Milestone Timeline
-    dateFormat YYYY-MM
-    axisFormat %Y-%m
+flowchart TB
+    subgraph M2["M2 — CUDA SIMT"]
+        direction TB
+        m2a["CUDA Driver FFI"] --> m2b["SIMT Kernel Suite"]
+        m2a --> m2c["Backend Buffer"]
+        m2a --> m2d["mmap Integration"]
+        m2b --> m2e["Graph Scheduler"]
+        m2e --> m2f["Numerical Parity Tests"]
+        m2f --> m2done(("M2 ✓"))
+        m2c --> m2done
+        m2d --> m2done
+    end
 
-    section M2 — CUDA SIMT
-    CUDA Driver FFI           :m2a, 2025-01, 2025-02
-    SIMT Kernel Suite         :m2b, after m2a, 2025-04
-    Backend Buffer            :m2c, after m2a, 2025-03
-    mmap Integration          :m2d, after m2a, 2025-03
-    Graph Scheduler           :m2e, after m2b, 2025-05
-    Numerical Parity Tests    :m2f, after m2e, 2025-06
-    M2 Validation             :milestone, m2done, 2025-06, 0d
+    subgraph M21["M2.1 — Tensor Cores"]
+        direction TB
+        m21a["TC Detection"] --> m21b["WMMA/MMA Kernels"]
+        m21b --> m21c["TC GEMM Validation"]
+        m21c --> m21d["Auto-Fallback"]
+        m21d --> m21done(("M2.1 ✓"))
+    end
 
-    section M2.1 — Tensor Cores
-    TC Detection              :m21a, after m2done, 2025-07
-    WMMA/MMA Kernels          :m21b, after m21a, 2025-09
-    TC GEMM Validation        :m21c, after m21b, 2025-10
-    Auto-Fallback             :m21d, after m21c, 2025-10
-    M2.1 Validation           :milestone, m21done, 2025-10, 0d
+    subgraph M3["M3 — Vulkan"]
+        direction TB
+        m3a["Vulkan Compute Shaders"] --> m3b["Vulkan Backend Buffer"]
+        m3b --> m3done(("M3 ✓"))
+    end
 
-    section M3 — Vulkan
-    Vulkan Compute Shaders    :m3a, after m21done, 2025-11
-    Vulkan Backend Buffer     :m3b, after m3a, 2026-01
-    M3 Validation             :milestone, m3done, 2026-02, 0d
+    subgraph M4["M4 — Metal"]
+        direction TB
+        m4a["Metal Compute Kernels"] --> m4b["Metal Backend Buffer"]
+        m4b --> m4done(("M4 ✓"))
+    end
 
-    section M4 — Metal
-    Metal Compute Kernels     :m4a, after m3done, 2026-03
-    Metal Backend Buffer      :m4b, after m4a, 2026-05
-    M4 Validation             :milestone, m4done, 2026-06, 0d
+    M2 --> M21 --> M3 --> M4
 ```
 
 ### M2 — CUDA SIMT Backend
@@ -1295,4 +1299,4 @@ partial execution. No silent OOM during generation.
 
 ---
 
-*Document version: X2-draft-2025 · Status: Experimental · Author: GwenLand AI Architecture*
+*Document version: X2-draft · Status: Experimental · Author: GwenLand AI Architecture*
